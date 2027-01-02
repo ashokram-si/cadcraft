@@ -190,8 +190,9 @@ pub fn prompt(app: &mut CadApp, ui: &mut egui::Ui) {
             "Rows or columns of a table were added or removed, and no format can keep these of its cells: {objects}.",
             objects = table
         ));
-        let why =
-            crate::tl!("Fields become plain text, and cells with only a block are saved empty. Use Save As to leave the current file as it is.");
+        let why = crate::tl!(
+            "Fields become plain text, and cells with only a block are saved empty. Use Save As with another name to leave the current file as it is."
+        );
         paragraphs.push(why.to_string());
     }
     let on_disk = if save_keeps_current(path) {
